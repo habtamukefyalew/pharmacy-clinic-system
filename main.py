@@ -1,4 +1,5 @@
-﻿from fastapi import FastAPI, HTTPException, Depends
+﻿from fastapi.responses import Response
+from fastapi import FastAPI, HTTPException, Depends
 from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -193,4 +194,5 @@ def add_patient(payload: dict, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(patient)
     return patient
+
 
