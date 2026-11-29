@@ -75,8 +75,9 @@ def seed_initial_data():
 
 seed_initial_data()
 
+
 @app.head("/")
-def head_root():
+def uptime_ping():
     return Response(status_code=200)
 
 @app.get("/")
@@ -193,4 +194,5 @@ def add_patient(payload: dict, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(patient)
     return patient
+
 
