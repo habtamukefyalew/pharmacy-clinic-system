@@ -1,5 +1,4 @@
-﻿from fastapi.responses import Response
-from fastapi import FastAPI, HTTPException, Depends
+﻿from fastapi import FastAPI, HTTPException, Depends
 from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,7 +18,7 @@ class MedicineModel(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, unique=True, index=True)
     category = Column(String, default="General")
-    buy_price = Column(Float, default=0.0)q
+    buy_price = Column(Float, default=0.0)
     sell_price = Column(Float, default=0.0)
     stock = Column(Integer, default=0)
     expiry_date = Column(String, default="2027-12-30")
@@ -194,5 +193,4 @@ def add_patient(payload: dict, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(patient)
     return patient
-
 
