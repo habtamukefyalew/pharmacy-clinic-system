@@ -75,7 +75,11 @@ def seed_initial_data():
 
 seed_initial_data()
 
-@app.api_route("/", methods=["GET", "HEAD"])
+@app.head("/")
+def head_root():
+    return Response(status_code=200)
+
+@app.get("/")
 def root():
     if os.path.exists("static/index.html"):
         return FileResponse("static/index.html")
@@ -189,3 +193,4 @@ def add_patient(payload: dict, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(patient)
     return patient
+
