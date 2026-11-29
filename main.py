@@ -18,7 +18,7 @@ class MedicineModel(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, unique=True, index=True)
     category = Column(String, default="General")
-    buy_price = Column(Float, default=0.0)
+    buy_price = Column(Float, default=0.0)q
     sell_price = Column(Float, default=0.0)
     stock = Column(Integer, default=0)
     expiry_date = Column(String, default="2027-12-30")
@@ -75,7 +75,7 @@ def seed_initial_data():
 
 seed_initial_data()
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def root():
     if os.path.exists("static/index.html"):
         return FileResponse("static/index.html")
